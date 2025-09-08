@@ -1,15 +1,54 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        System.out.println("Latest Vehicle Incident Report-2025");
+        System.out.println("************************************************");
+
+        while (running) {
+            System.out.println("\nEnter (1) to launch menu or any other key to exit");
+            String input = scanner.nextLine();
+
+            if (!input.equals("1")) {
+                System.out.println("Goodbye!");
+                break;
+            }
+            System.out.println("\nPlease select one of the following menu items:");
+            System.out.println("(1) Capture a new vehicle accident.");
+            System.out.println("(2) Search for a Report Number");
+            System.out.println("(3) Update Insurance status: ");
+            System.out.println("(4) Delete a Report Number");
+            System.out.println("(5) Print Vehicle Incident Report-2025");
+            System.out.println("(6) Exit Application.");
+
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1":
+                    Report.captureReport(scanner);
+                    break;
+                case "2":
+                    Report.searchReport(scanner);
+                    break;
+                case "3":
+                    Report.updateReport(scanner);
+                    break;
+                case "4":
+                    Report.deleteReport(scanner);
+                    break;
+                case "5":
+                    Report.printReports();
+                    break;
+                case "6":
+                    Report.exitApplication();
+                    break;
+                default:
+                    System.out.println("Invalid choice.");
+            }
         }
     }
 }
+
